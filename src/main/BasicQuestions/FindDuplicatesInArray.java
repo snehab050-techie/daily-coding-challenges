@@ -30,5 +30,19 @@ public class FindDuplicatesInArray {
         for(Integer ele: s){
             System.out.println(ele);
         }
+// Instead use maps - filter()
+
+        int[] arr = {89,10,30,78,55,11,10,30,67,55};
+
+       Map<Integer, Long> map = Arrays.stream(arr)
+                .mapToObj(ele -> (int)ele)
+                .collect(Collectors.groupingBy(Function.identity(), Collectors.counting()));
+
+       Map<Integer, Long> res = map.entrySet()
+               .stream()
+               .filter(entry -> entry.getValue() >1)
+               .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));
+
+        System.out.println(res);
     }
 }
