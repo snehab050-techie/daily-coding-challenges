@@ -54,5 +54,55 @@ public class CountCharsInStr {
                 .collect(Collectors.groupingBy(Function.identity(), Collectors.counting()));
 
         res.forEach((ch,count)-> System.out.println(ch+" - "+count));
+
+        // Using Map
+         String str = "madam";
+
+        char[] arr = str.toCharArray();
+
+        Map<Character, Integer> map =new HashMap<>();
+
+        for(char c :arr){
+            map.put(c, map.getOrDefault(c, 0)+1);
+        }
+
+        map.forEach((key,value)->
+        {System.out.print(key+" :");
+            System.out.println(value);});
+
+      // to find freq of one character - d - for loop
+        int count =0;
+        for(char ch : arr){
+            if(ch == 'a'){
+                count++;
+            }
+        }
+        System.out.println(count);
+
+        System.out.println("----------");
+        Map<Character, Integer> res = map.entrySet()
+                .stream()
+                .filter(entry -> entry.getKey() == 'a')
+                .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));
+
+        System.out.println(res);
+
+        String str1 = "swiss";
+
+        char[] arr1 = str1.toCharArray();
+        Map<Character, Integer> mapp = new LinkedHashMap<>();
+        for(char c : arr1){
+            mapp.put(c, mapp.getOrDefault(c, 0)+1);
+        }
+
+        System.out.println(mapp);
+
+        for(Map.Entry<Character, Integer> entry : mapp.entrySet())
+        {
+            if(entry.getValue() == 1){
+                System.out.println(entry.getKey());
+                break;
+            }
+        }
     }
 }
