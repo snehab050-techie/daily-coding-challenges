@@ -39,12 +39,9 @@ public class FindNonRepeatingCharInString {
 
         char resChar = 'N';
         for(Map.Entry<Character,Integer> res:map.entrySet()){
-            for(int i=0;i<arr.length-1;i++){
                 if(res.getValue() == 1){
                     resChar = res.getKey();
                 }
-            }
-
         }
         System.out.println(resChar);
     }
