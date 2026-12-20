@@ -44,5 +44,20 @@ public class FindNonRepeatingCharInString {
                 }
         }
         System.out.println(resChar);
+
+        // using streams - first non repeating char
+        // String str = "swiss";
+        
+        Character ans = str.chars()
+                .mapToObj(ch -> (char)ch)
+                .collect(Collectors.groupingBy(Function.identity(), Collectors.counting()))
+                .entrySet()
+                .stream()
+                .filter(entry -> entry.getValue() == 1)
+                .findFirst()
+                .orElseThrow()
+                .getKey();
+
+        System.out.println(ans);
     }
 }
