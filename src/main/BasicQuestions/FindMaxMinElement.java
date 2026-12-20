@@ -19,5 +19,18 @@ public class FindMaxMinElement {
             }
         }
         System.out.println("Min element is: "+min);
+
+        // using streams
+        Integer ans1 = Arrays.stream(arr)
+                .min()
+                .orElseThrow();
+
+        System.out.println(ans1);
+
+        Integer ans2 = Arrays.stream(arr)
+                .max()
+                .orElseThrow();
+
+        System.out.println(ans2);
     }
 }
