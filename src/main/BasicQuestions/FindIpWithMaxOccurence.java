@@ -32,5 +32,16 @@ public class FindIpWithMaxOccurence {
             }
         }
         System.out.println("The highest occuring IP in the logs is: "+maxIp+" with count: "+maxCount);
+
+        // using streams
+        
+        Map.Entry<String, Long> ans = Arrays.stream(ips)
+                .collect(Collectors.groupingBy(Function.identity(), Collectors.counting()))
+                .entrySet()
+                .stream()
+                .max(Comparator.comparingLong(Map.Entry::getValue))
+                .orElseThrow();
+
+        System.out.println(ans.getKey());
    }
 }
