@@ -17,5 +17,21 @@ public class ToggleStringProgram {
         }
 
         System.out.println(empty);
+
+        // simple version
+
+         String str = "Apple";
+        String ans = "";
+        char[] arr = str.replace(" ","").toCharArray();
+
+        for(char c : arr){
+            if(Character.isUpperCase(c)){
+                ans = ans + Character.toLowerCase(c);
+            }else{
+                ans = ans + Character.toUpperCase(c);
+            }
+        }
+
+        System.out.println(ans);
     }
 }
