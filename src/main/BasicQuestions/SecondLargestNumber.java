@@ -29,5 +29,18 @@ public class SecondLargestNumber {
         System.out.println("First largest number: "+largest);
         System.out.println("Second largest number: "+seclargest);
 
+        // find sec highest num using streams
+       int[] numbers = {123,567,943,627,398};
+
+      Integer ans = Arrays.stream(numbers)
+              .boxed()   // onverts IntStream to Stream<Integer>
+              .distinct()  // remove duplicate
+              .sorted(Comparator.reverseOrder())
+              .skip(1)
+              .findFirst()
+              .orElseThrow();
+
+        System.out.println(ans);
+
     }
 }
